@@ -2,55 +2,95 @@
 
 @{
     ViewData["Title"] = "高雄市消防車出勤狀況查詢";
+    var district = Context.Request.Query["district"].ToString();
+    var category = Context.Request.Query["category"].ToString();
+    var keyword = Context.Request.Query["keyword"].ToString();
 }
 
-<h2 class="mb-3">高雄市消防車出勤狀況查詢</h2>
+<style>
+    .dispatch-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+    }
 
-<form method="get" asp-action="Index" class="row g-2 mb-4">
-    <div class="col-md-3">
-        <input type="text" name="district" value="@ViewBag.District" class="form-control" placeholder="行政區（如：前鎮區、苓雅區）" />
+        .dispatch-table th,
+        .dispatch-table td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .dispatch-table th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .dispatch-table tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .dispatch-table tbody tr:hover {
+            background-color: #eef2ff;
+        }
+</style>
+
+<h2>高雄市消防車出勤狀況查詢</h2>
+
+@if (TempData["SyncMessage"] is string syncMessage)
+{
+    <div style="margin: 10px 0; padding: 8px 12px; border: 1px solid #888; background: #f5f5f5;">
+        @syncMessage
     </div>
-    <div class="col-md-3">
-        <input type="text" name="category" value="@ViewBag.Category" class="form-control" placeholder="案件類別（如：火警、救護）" />
+}
+
+<form asp-action="Index" method="get" style="margin-bottom: 10px;">
+    <div>
+        <input type="text" name="district" value="@district" placeholder="行政區（如：前鎮區、苓雅區）" />
     </div>
-    <div class="col-md-4">
-        <input type="text" name="keyword" value="@ViewBag.Keyword" class="form-control" placeholder="關鍵字（案號或地點）" />
+    <div>
+        <input type="text" name="category" value="@category" placeholder="案件類別（如：火警、救護）" />
     </div>
-    <div class="col-md-2 d-flex gap-2">
-        <button type="submit" class="btn btn-primary w-100">查詢</button>
-        <a asp-action="Index" class="btn btn-outline-secondary">重設</a>
+    <div>
+        <input type="text" name="keyword" value="@keyword" placeholder="關鍵字（案號或地點）" />
     </div>
+    <button type="submit">查詢</button>
+    <a asp-action="Index">重設</a>
 </form>
 
-<table class="table table-striped table-bordered table-hover">
-    <thead class="table-dark">
+<form asp-action="SyncNow" method="post" style="margin-bottom: 16px;">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="district" value="@district" />
+    <input type="hidden" name="category" value="@category" />
+    <input type="hidden" name="keyword" value="@keyword" />
+    <button type="submit">立即更新資料</button>
+</form>
+
+<table class="dispatch-table">
+    <thead>
         <tr>
             <th>案號</th>
             <th>出勤時間</th>
             <th>類別</th>
             <th>行政區</th>
             <th>地點</th>
+            <th>出動分隊</th>
+            <th>執行狀況</th>
         </tr>
     </thead>
     <tbody>
-        @if (!Model.Any())
+        @foreach (var item in Model)
         {
             <tr>
-                <td colspan="5" class="text-center text-muted">目前查無符合條件的出勤紀錄。</td>
+                <td>@item.CaseId</td>
+                <td>@item.DispatchTime</td>
+                <td>@item.Category</td>
+                <td>@item.District</td>
+                <td>@item.Location</td>
+                <td>@item.Units</td>
+                <td>@item.Status</td>
             </tr>
-        }
-        else
-        {
-            foreach (var item in Model)
-            {
-                <tr>
-                    <td>@item.CaseId</td>
-                    <td>@item.DispatchTime</td>
-                    <td>@item.Category</td>
-                    <td>@item.District</td>
-                    <td>@item.Location</td>
-                </tr>
-            }
         }
     </tbody>
 </table>
