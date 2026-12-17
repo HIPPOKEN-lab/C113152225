@@ -1,4 +1,5 @@
 using KaohsiungFireMvc.Data;
+using KaohsiungFireMvc.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +12,8 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(connectionString));
+
+builder.Services.AddHttpClient<FireDispatchSyncService>();
 
 var app = builder.Build();
 
@@ -36,6 +39,9 @@ using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     DbInitializer.Seed(dbContext);
+
+    var syncService = scope.ServiceProvider.GetRequiredService<FireDispatchSyncService>();
+    await syncService.SyncAsync();
 }
 
 app.Run();
