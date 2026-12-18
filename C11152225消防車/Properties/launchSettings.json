@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "C11152225消防車": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+C:\C113152225\C11152225消防車\obj\Debug\net11.0\C11152225消防車.GeneratedMSBuildEditorConfig.editorconfig
+C:\C113152225\C11152225消防車\obj\Debug\net11.0\C11152225消防車.AssemblyInfoInputs.cache
+C:\C113152225\C11152225消防車\obj\Debug\net11.0\C11152225消防車.AssemblyInfo.cs
+C:\C113152225\C11152225消防車\obj\Debug\net11.0\C11152225消防車.csproj.CoreCompileInputs.cache
+C:\C113152225\C11152225消防車\obj\Debug\net11.0\C11152225消防車.sourcelink.json
